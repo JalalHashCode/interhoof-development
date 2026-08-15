@@ -1,0 +1,223 @@
+INTERHOF
+Digital B2B Steel Trading and Negotiation Platform
+
+Project Presentation for HR
+
+
+1. PROJECT OVERVIEW
+
+InterHof is a full-stack prototype for a digital business-to-business trading
+platform. It is designed for companies that buy and sell steel and other
+industrial materials. The project brings product discovery, commercial
+negotiation, approval, and order creation into one structured digital workflow.
+
+The main goal is to replace fragmented communication through spreadsheets,
+emails, and telephone calls with a transparent platform where buyers and
+sellers can manage the complete commercial journey.
+
+
+2. BUSINESS PROBLEM AND PROJECT GOAL
+
+Industrial transactions are often more complex than normal online purchases.
+A buyer may select products from several suppliers, negotiate different prices
+and conditions with each seller, and wait for confirmation from both parties
+before an order becomes binding.
+
+InterHof was created to model this real-world process. Its goals are to:
+
+* Give buyers a clear overview of available industrial stock.
+* Allow users to filter, compare, and select suitable materials.
+* Separate a mixed selection into negotiations with the correct sellers.
+* Support offers and counteroffers while respecting each user's role.
+* Require confirmation from both parties before creating an order.
+* Keep negotiations and orders organized and traceable.
+
+The result is a prototype that demonstrates how a complex commercial process
+can become easier to understand, faster to manage, and less prone to errors.
+
+
+3. MAIN FUNCTIONS
+
+Stock discovery and product selection
+
+Users can browse a detailed industrial stock list containing commercial and
+technical product information. The interface supports filtering, configurable
+views, and the selection of individual products or mandatory product lots.
+
+Buyer and seller modes
+
+The prototype supports both sides of the marketplace. The interface and
+permitted actions adapt according to whether the current company is acting as
+a buyer or seller. Viewer restrictions are also represented.
+
+Multi-seller negotiation creation
+
+When a buyer selects products from multiple suppliers, the system automatically
+creates a separate negotiation for each seller. This keeps commercial data and
+responsibilities correctly separated.
+
+Offers and counteroffers
+
+Buyers and sellers can exchange formal offers. Role-based rules prevent a party
+from responding to its own offer and ensure that only the appropriate user can
+perform each commercial action.
+
+Two-party confirmation
+
+The seller first confirms product availability and the commercial agreement.
+The buyer then confirms acceptance. An order can only be created after both
+parties have confirmed, reducing the risk of incomplete or unauthorized orders.
+
+Negotiation and order management
+
+Users can review active negotiations, their current status, offer history,
+confirmation state, and resulting orders in dedicated workspaces.
+
+Persistent and offline-capable prototype behavior
+
+Commercial records can be stored through an API and database layer. The user
+interface can also open in prototype or offline mode when local database state
+is unavailable, which makes demonstrations and testing more reliable.
+
+
+4. TECHNOLOGIES USED
+
+Front end
+
+* React 19 builds the interactive component-based user interface.
+* TypeScript provides type safety and makes complex workflow rules easier to
+  maintain.
+* Next.js 16 application conventions organize pages, layouts, server
+  components, and API routes.
+* Tailwind CSS 4 provides responsive styling and a consistent visual system.
+* React Loading Skeleton improves the loading experience.
+
+Backend and business logic
+
+* TypeScript is also used for server-side code and commercial workflow rules.
+* Next.js-compatible API routes expose operations for commercial records.
+* React Server Components support server-rendered application behavior.
+* A dedicated workflow module implements roles, offers, confirmations, and
+  order-creation rules separately from the visual interface.
+
+Database
+
+* Cloudflare D1 provides a serverless, SQLite-based relational database.
+* Drizzle ORM supplies type-safe database access and schema management.
+* Drizzle migrations provide a controlled way to evolve the database structure.
+
+Development server and deployment model
+
+* Vinext runs the Next.js-style application on the Vite and Cloudflare stack.
+* Vite 8 provides the fast local development server and build pipeline.
+* Wrangler emulates Cloudflare services locally, including D1 bindings.
+* The intended production environment is Cloudflare Workers, with optional
+  Cloudflare R2 object storage.
+* Node.js 22 and npm provide the JavaScript runtime and dependency management.
+
+Quality assurance
+
+* Automated Node.js tests verify the rendered output.
+* Commercial workflow tests cover seller separation, role permissions, offers,
+  two-party confirmation, and order creation.
+* ESLint supports consistent code quality.
+
+
+5. HIGH-LEVEL ARCHITECTURE
+
+User in web browser
+        |
+        v
+React and Tailwind user interface
+        |
+        v
+Vinext / server-rendered application layer
+        |
+        +---- Commercial workflow and permission rules
+        |
+        v
+API routes for commercial records
+        |
+        v
+Drizzle ORM
+        |
+        v
+Cloudflare D1 relational database
+
+
+6. VALUE DELIVERED
+
+InterHof demonstrates more than a visual marketplace. It translates a complex
+business process into enforceable digital rules. The prototype shows how a
+platform can improve transparency, separate responsibilities, prevent invalid
+actions, and guide users safely from product selection to a confirmed order.
+
+From an organizational perspective, the solution could reduce manual
+coordination, make transaction status easier to track, create a clearer audit
+trail, and provide a foundation for scaling industrial trade processes.
+
+
+7. SKILLS DEMONSTRATED BY THE PROJECT
+
+* Converting business requirements into a working digital workflow.
+* Designing an intuitive interface for a complex B2B process.
+* Developing both front-end and back-end functionality with TypeScript.
+* Modeling role-based permissions and multi-party approval logic.
+* Integrating API, database, and user-interface layers.
+* Applying serverless Cloudflare technologies and local emulation.
+* Writing automated tests for business-critical behavior.
+* Identifying and resolving environment and platform compatibility issues.
+
+
+8. SHORT PRESENTATION SUMMARY
+
+"InterHof is a full-stack prototype for digital industrial trading. Its purpose
+is to bring stock discovery, multi-seller negotiation, offers, approvals, and
+order creation into one transparent workflow. I used React, TypeScript,
+Next.js-style architecture, Tailwind CSS, Cloudflare D1, Drizzle ORM, Vite,
+Vinext, and Wrangler. The most important technical achievement is not only the
+interface, but the implementation of the commercial rules: negotiations are
+separated by seller, actions depend on the user's role, and an order is created
+only after confirmation from both buyer and seller. The project demonstrates
+my ability to understand a business problem and deliver a tested, full-stack
+solution around it."
+
+
+9. PROTOTYPE STATUS AND PUBLICATION READINESS
+
+InterHof is currently a functional full-stack prototype. It is more advanced
+than a visual mock-up because it includes working commercial workflow rules,
+API routes, database support, and automated tests.
+
+The project can already be published as an online demonstration, portfolio
+project, stakeholder presentation, or controlled pilot. Its architecture also
+provides a foundation for deployment through Cloudflare Workers and Cloudflare
+D1.
+
+However, it should not yet process real commercial transactions or sensitive
+company data. Before production use, the following work would be required:
+
+* Production authentication and company account management.
+* Secure server-side authorization for every protected action.
+* Production database configuration, backups, and recovery procedures.
+* Stronger input validation, error handling, and security testing.
+* Resolution and review of third-party dependency vulnerabilities.
+* GDPR compliance, privacy policies, and data-retention rules.
+* Audit logs for offers, confirmations, changes, and orders.
+* Email notifications and commercial document generation.
+* Monitoring, analytics, operational support, and incident handling.
+* Broader integration and end-to-end testing.
+* Legal review of electronic confirmations and binding contracts.
+
+The accurate description of its readiness is:
+
+"InterHof is a functional full-stack prototype that can be published as a
+demonstration or pilot. Further security, compliance, operational, and
+integration work is required before production use."
+
+
+10. CONCLUSION
+
+InterHof is a strong example of combining business understanding with modern
+software engineering. It presents a realistic path from a complex manual
+trading process to a scalable, structured, and user-friendly digital platform.
